@@ -1,0 +1,3 @@
+Md. 1: Gecikme halinde gunluk binde iki kesinti uygulanir.
+
+Md. 2: Teslim suresi en fazla 30 gundur.

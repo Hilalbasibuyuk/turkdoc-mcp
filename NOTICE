@@ -1,0 +1,11 @@
+turkdoc-mcp
+Built with Bilge (Bilge ile geliştirilmiştir).
+
+Bu proje, varsayilan anlamsal vektorleme modeli olarak TUBITAK BILGEM tarafindan
+yayinlanan BILGEM-AI/Bilge-embedding-1B modelini kullanir. Model agirliklari bu
+depoda barindirilmaz; calisma aninda kullanicinin kendi ortamina indirilir ve
+Bilge Community License kosullarina tabidir:
+https://bilge.gov.tr/license
+
+Bu proje bagimsiz bir acik kaynak gelistirmedir; TUBITAK veya BILGEM tarafindan
+resmi olarak onaylanmis veya desteklenmis bir urun degildir.

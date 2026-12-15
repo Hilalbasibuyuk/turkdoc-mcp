@@ -1,0 +1,18 @@
+default_action: mask_pii
+
+rules:
+  - pattern: ik/bordrolar/*
+    action: deny
+    reason: Maas ve bordro belgelerine ajan erisimi kapali
+
+  - pattern: gizli/*
+    action: deny
+    reason: Gizli klasor erisime kapali
+
+  - pattern: kamu/*
+    action: allow
+    reason: Kamuya acik mevzuat ve rehberler maskeleme gerektirmez
+
+  - pattern: sozlesmeler/*
+    action: mask_pii
+    reason: Sozlesmelerdeki kisisel veriler dis LLM e cikmadan maskelenir

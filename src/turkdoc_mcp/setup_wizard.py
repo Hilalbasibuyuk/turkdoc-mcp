@@ -345,15 +345,26 @@ def run_setup_wizard(
             policy_file=active_policy,
         )
         configure_logging(settings.log_level)
-        runtime = ServerRuntime.from_settings(settings)
         try:
-            report = runtime.engine.sync_folder()
-            print(
-                f"[OK] Islenen: {report.processed_files} | Atlanan: {report.skipped_files} | "
-                f"Parca: {report.indexed_chunks} | Sure: {report.elapsed_sec} sn"
-            )
-        finally:
-            runtime.close()
+            runtime = ServerRuntime.from_settings(settings)
+        except RuntimeError as exc:
+            if "already accessed by another instance" in str(exc):
+                print(
+                    "[Uyari] Veritabani su an acik olan Claude Desktop/Cursor tarafindan kullaniliyor.\n"
+                    "        MCP ayar dosyaniz guncellendi; uygulamayi tamamen kapatip yeniden actiktan\n"
+                    "        sonra sohbetten 'Belgelerimi indeksle' diyerek indekslemeyi baslatabilirsiniz."
+                )
+            else:
+                raise
+        else:
+            try:
+                report = runtime.engine.sync_folder()
+                print(
+                    f"[OK] Islenen: {report.processed_files} | Atlanan: {report.skipped_files} | "
+                    f"Parca: {report.indexed_chunks} | Sure: {report.elapsed_sec} sn"
+                )
+            finally:
+                runtime.close()
 
     print("\n" + "=" * 64)
     print("Kurulum tamamlandi!")

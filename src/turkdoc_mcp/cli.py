@@ -7,6 +7,7 @@ from pathlib import Path
 from turkdoc_mcp.config import Settings, configure_logging
 from turkdoc_mcp.security import AuditLogger
 from turkdoc_mcp.server import ServerRuntime, _resolve_audit_status, run_stdio_server
+from turkdoc_mcp.setup_wizard import run_setup_wizard
 
 
 def _ensure_utf8_stdout() -> None:
@@ -169,6 +170,34 @@ def build_parser() -> argparse.ArgumentParser:
     p_audit.add_argument("--data-dir", type=str, help="SQLite veritabani klasoru")
     p_audit.add_argument("--days", type=int, default=30, help="Raporlanacak gun sayisi")
 
+    p_setup = sub.add_parser(
+        "setup",
+        help="Claude Desktop ve/veya Cursor icin tek tik kurulum sihirbazini baslatir",
+    )
+    p_setup.add_argument(
+        "--target",
+        choices=["claude", "cursor", "both"],
+        help="Hedef istemci (belirtilmezse sorulur)",
+    )
+    p_setup.add_argument("--docs-dir", type=str, help="Indekslenecek yerel dokuman klasoru")
+    p_setup.add_argument("--data-dir", type=str, help="Qdrant ve SQLite veri klasoru")
+    p_setup.add_argument("--policy", type=str, help="Erisim politikasi YAML dosyasi")
+    p_setup.add_argument(
+        "--non-interactive",
+        action="store_true",
+        help="Kullaniciya soru sormadan varsayilanlarla kur",
+    )
+    p_setup.add_argument(
+        "--skip-index",
+        action="store_true",
+        help="Kurulum sonunda otomatik indekslemeyi atla",
+    )
+    p_setup.add_argument(
+        "--uninstall",
+        action="store_true",
+        help="turkdoc kaydini secilen istemciden kaldir",
+    )
+
     return parser
 
 
@@ -185,6 +214,19 @@ def main() -> None:
         sys.exit(_cmd_search(args))
     if args.command == "audit":
         sys.exit(_cmd_audit(args))
+
+    if args.command == "setup":
+        sys.exit(
+            run_setup_wizard(
+                target=args.target,
+                docs_dir=Path(args.docs_dir) if args.docs_dir else None,
+                data_dir=Path(args.data_dir) if args.data_dir else None,
+                policy_path=Path(args.policy) if args.policy else None,
+                interactive=not args.non_interactive,
+                skip_index=args.skip_index,
+                uninstall=args.uninstall,
+            )
+        )
 
 
 if __name__ == "__main__":

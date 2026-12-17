@@ -1,2 +1,20 @@
-{"query": "Teslim gecikmesinde uygulanacak cezai sart orani nedir?", "expected_file": "sozlesmeler/hizmet.txt", "expected_page": 1}
-{"query": "Maas bordrosu ve prim tablosu hangi belgede yer aliyor?", "expected_file": "ik/bordrolar/ocak.txt", "expected_page": 1}
+{"query": "Belge kayit numarasi 98765432100 olan sozlesmenin konusu nedir?", "expected_file": "sozlesmeler/yazilim_hizmet_sozlesmesi.pdf", "expected_page": 1}
+{"query": "Teslimat zamaninda yapilmazsa gunluk ne kadar kesinti uygulanir ve tavan oran nedir?", "expected_file": "sozlesmeler/yazilim_hizmet_sozlesmesi.pdf", "expected_page": 2}
+{"query": "Musterinin yazilim kabul incelemesi icin kac is gunu suresi bulunuyor?", "expected_file": "sozlesmeler/yazilim_hizmet_sozlesmesi.pdf", "expected_page": 2}
+{"query": "Hizmet sozlesmesini tek tarafli sonlandirmak icin kac gun onceden bildirim gerekir?", "expected_file": "sozlesmeler/yazilim_hizmet_sozlesmesi.pdf", "expected_page": 3}
+{"query": "Yazilim hizmet sozlesmesi uyusmazliklarinda hangi sehrin mahkemeleri yetkilidir?", "expected_file": "sozlesmeler/yazilim_hizmet_sozlesmesi.pdf", "expected_page": 3}
+{"query": "Tedarikci gizlilik anlasmasina gore hangi teknik varliklar gizli bilgi sayilir?", "expected_file": "sozlesmeler/tedarikci_gizlilik_nda.pdf", "expected_page": 1}
+{"query": "Gizlilik yukumlulugu ana sozlesme bittikten sonra kac yil daha surer?", "expected_file": "sozlesmeler/tedarikci_gizlilik_nda.pdf", "expected_page": 2}
+{"query": "Gizli belgelerin geri dondurulemez bicimde silinip tutanak sunulmasi kac is gunu surer?", "expected_file": "sozlesmeler/tedarikci_gizlilik_nda.pdf", "expected_page": 2}
+{"query": "Tedarikci NDA anlasmasindan dogan davalarda yetkili mahkeme neresidir?", "expected_file": "sozlesmeler/tedarikci_gizlilik_nda.pdf", "expected_page": 3}
+{"query": "Ocak 2026 doneminde kidemli yapay zeka muhendisi net maasi ve yan haklari nedir?", "expected_file": "ik/bordrolar/2026_ocak_maas_bordrosu.pdf", "expected_page": 1}
+{"query": "Yillik performans primi katsayilari ve yonetici hisse opsiyonu hak edis suresi nedir?", "expected_file": "ik/bordrolar/2026_ocak_maas_bordrosu.pdf", "expected_page": 2}
+{"query": "Satis ekibinin yonetim onayi olmadan verebilecegi azami indirim orani nedir?", "expected_file": "gizli/2026_urun_yol_haritasi.pdf", "expected_page": 1}
+{"query": "Kisisel veri islerken acik riza ve aydinlatma yukumlulugunun temel ilkeleri nelerdir?", "expected_file": "kamu/kvkk_uyum_rehberi.pdf", "expected_page": 1}
+{"query": "Veri sizintisi fark edildiginde Kurula en gec kac saat icinde haber verilmelidir?", "expected_file": "kamu/kvkk_uyum_rehberi.pdf", "expected_page": 2}
+{"query": "Periyodik veri imha araligi en fazla kac ay olarak belirlenebilir?", "expected_file": "kamu/kvkk_uyum_rehberi.pdf", "expected_page": 3}
+{"query": "Yapay zeka ajanlarinda kisisel veri guvenligi icin hangi teknik tedbirler onerilir?", "expected_file": "kamu/kvkk_uyum_rehberi.pdf", "expected_page": 4}
+{"query": "Yerel embedding modelinin minimum VRAM siniri ve bosta kalma tahliye suresi nedir?", "expected_file": "kamu/yapay_zeka_teknik_sartname.pdf", "expected_page": 1}
+{"query": "Hibrit aramada RRF sabiti ile anlamsal ve BM25 agirliklari nasil ayarlanmalidir?", "expected_file": "kamu/yapay_zeka_teknik_sartname.pdf", "expected_page": 2}
+{"query": "ERR-RAG-401 ve ERR-IDX-503 hata kodlari ne anlama gelir?", "expected_file": "kamu/yapay_zeka_teknik_sartname.pdf", "expected_page": 3}
+{"query": "Kabul testlerinde artimli SHA-256 indeksleme dogrulama kosulu nedir?", "expected_file": "kamu/yapay_zeka_teknik_sartname.pdf", "expected_page": 4}

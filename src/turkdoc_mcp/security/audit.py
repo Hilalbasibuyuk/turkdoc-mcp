@@ -3,7 +3,7 @@ import sqlite3
 import threading
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Literal
 
@@ -68,7 +68,7 @@ class AuditLogger:
         status: AuditStatus,
         latency_ms: float,
     ) -> None:
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
         total_pii = sum(pii_counts.values())
         with self._lock, self._conn:
             self._conn.execute(
@@ -93,7 +93,7 @@ class AuditLogger:
             )
 
     def build_scorecard(self, days: int = 30) -> AuditScorecard:
-        since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+        since = (datetime.now(UTC) - timedelta(days=days)).isoformat()
         with self._lock:
             rows = self._conn.execute(
                 "SELECT * FROM audit_logs WHERE timestamp >= ? ORDER BY id DESC",

@@ -1,4 +1,0 @@
-﻿Yonetici: Ali Yilmaz
-TC: 10000000146
-IBAN: TR33 0006 1005 1978 6457 8413 26
-Teslim gecikmesinde gunluk binde iki kesinti uygulanir.

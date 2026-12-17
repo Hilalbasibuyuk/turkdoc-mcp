@@ -126,7 +126,7 @@ def create_mcp_server(runtime: ServerRuntime) -> FastMCP:
         blocked_files: list[str] = []
         pii_counter: Counter[str] = Counter()
 
-        for hit in raw_hits:
+        for rank, hit in enumerate(raw_hits, start=1):
             if len(permitted_blocks) >= safe_top_k:
                 break
 
@@ -134,7 +134,7 @@ def create_mcp_server(runtime: ServerRuntime) -> FastMCP:
             decision = runtime.policy.evaluate(rel_path)
 
             if decision.action == "deny":
-                if rel_path not in blocked_files:
+                if rank <= safe_top_k and rel_path not in blocked_files:
                     blocked_files.append(rel_path)
                 continue
 

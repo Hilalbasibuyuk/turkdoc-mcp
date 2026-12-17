@@ -1,12 +1,12 @@
 # turkdoc-mcp Turkce Retrieval Benchmark Raporu
 
-- **Soru Sayisi:** 2
-- **Indekslenen Dosya / Parca:** 0 / 0
-- **Indeksleme Suresi:** 0.0 sn
-- **Pik VRAM:** 2428.6 MB
+- **Soru Sayisi:** 20
+- **Indekslenen Dosya / Parca:** 6 / 18
+- **Indeksleme Suresi:** 6.91 sn
+- **Pik VRAM:** 2484.5 MB
 
 | Mod | Recall@5 (%) | MRR | p50 Gecikme (ms) | p95 Gecikme (ms) |
 | :--- | :---: | :---: | :---: | :---: |
-| `bm25` | 0.0% | 0.0000 | 0.0 | 0.0 |
-| `dense` | 0.0% | 0.0000 | 29.7 | 26.3 |
-| `hybrid` | 0.0% | 0.0000 | 27.7 | 26.9 |
+| `bm25` | 100.0% | 0.9500 | 0.1 | 0.1 |
+| `dense` | 100.0% | 0.9750 | 23.0 | 24.9 |
+| `hybrid` | 100.0% | 1.0000 | 23.8 | 33.7 |

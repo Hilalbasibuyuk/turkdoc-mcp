@@ -2,7 +2,7 @@ import hashlib
 import sqlite3
 import threading
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from turkdoc_mcp.ingestion.models import DocumentChunk
@@ -116,7 +116,7 @@ class DocumentTracker:
         )
 
     def upsert_file(self, candidate: FileCandidate, chunks: list[DocumentChunk]) -> None:
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_iso = datetime.now(UTC).isoformat()
         with self._lock, self._conn:
             self._conn.execute("DELETE FROM files WHERE rel_path = ?", (candidate.rel_path,))
             self._conn.execute(

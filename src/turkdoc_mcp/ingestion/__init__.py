@@ -4,11 +4,11 @@ from turkdoc_mcp.ingestion.parsers import SUPPORTED_EXTENSIONS, parse_document
 from turkdoc_mcp.ingestion.tracker import DocumentTracker, FileCandidate, SyncPlan
 
 __all__ = [
+    "SUPPORTED_EXTENSIONS",
     "DocumentChunk",
     "DocumentTracker",
     "FileCandidate",
     "ParsedPage",
-    "SUPPORTED_EXTENSIONS",
     "SyncPlan",
     "chunk_pages",
     "parse_document",
